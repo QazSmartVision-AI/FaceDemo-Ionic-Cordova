@@ -1,0 +1,7 @@
+{
+  "name": "quickstart",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

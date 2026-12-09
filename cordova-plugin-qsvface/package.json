@@ -1,0 +1,23 @@
+{
+  "name": "cordova-plugin-qsvface",
+  "version": "1.0.0",
+  "description": "QazSmartVision Face SDK for Cordova / Ionic: on-device face detection, sharpness, passive liveness and face recognition, with a real-time live camera.",
+  "cordova": {
+    "id": "cordova-plugin-qsvface",
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "cordova-ios",
+    "face recognition",
+    "face detection",
+    "liveness"
+  ],
+  "author": "QazSmartVision.ai",
+  "license": "SEE LICENSE IN LICENSE",
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,29 @@
+# Node
+**/node_modules/
+*.log
+.DS_Store
+
+# Ionic / Angular build output
+**/www/
+**/.angular/
+**/dist/
+
+# Cordova generated (platforms are added per-machine; plugins are restored from package.json)
+**/platforms/
+**/plugins/
+
+# Android
+**/*.keystore
+!**/debug.keystore
+**/.gradle/
+**/captures/
+**/local.properties
+
+# iOS / CocoaPods
+**/platforms/ios/Pods/
+**/*.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/
+
+# Editor
+.idea/
+*.iml

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="cordova-plugin-qsvface"
+        version="1.0.0">
+
+  <name>QsvFace</name>
+  <description>QazSmartVision Face SDK (basic edition) for Cordova / Ionic.</description>
+  <license>Proprietary</license>
+  <keywords>face,recognition,liveness,detection</keywords>
+
+  <js-module src="www/qsvface.js" name="qsvface">
+    <clobbers target="qsvface" />
+  </js-module>
+
+  <!-- ===================================== Android ===================================== -->
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="Qsvface">
+        <param name="android-package" value="ai.qazsmartvision.qsvface.QsvfacePlugin" />
+      </feature>
+    </config-file>
+
+    <config-file target="AndroidManifest.xml" parent="/*">
+      <uses-permission android:name="android.permission.CAMERA" />
+      <uses-feature android:name="android.hardware.camera" android:required="false" />
+    </config-file>
+
+    <!-- Bundled Face SDK (self-contained AAR, no transitive deps) + plugin runtime deps. -->
+    <resource-file src="src/android/qsvface-basic.aar" target="libs/qsvface-basic.aar" />
+    <framework src="src/android/qsvface.gradle" custom="true" type="gradleReference" />
+
+    <source-file src="src/android/ai/qazsmartvision/qsvface/QsvfacePlugin.kt"
+                 target-dir="app/src/main/java/ai/qazsmartvision/qsvface" />
+    <source-file src="src/android/ai/qazsmartvision/qsvface/QsvfaceEngine.kt"
+                 target-dir="app/src/main/java/ai/qazsmartvision/qsvface" />
+    <source-file src="src/android/ai/qazsmartvision/qsvface/Edition.kt"
+                 target-dir="app/src/main/java/ai/qazsmartvision/qsvface" />
+    <source-file src="src/android/ai/qazsmartvision/qsvface/Images.kt"
+                 target-dir="app/src/main/java/ai/qazsmartvision/qsvface" />
+    <source-file src="src/android/ai/qazsmartvision/qsvface/CameraController.kt"
+                 target-dir="app/src/main/java/ai/qazsmartvision/qsvface" />
+  </platform>
+
+  <!-- ======================================= iOS ======================================= -->
+  <platform name="ios">
+    <config-file target="config.xml" parent="/*">
+      <feature name="Qsvface">
+        <param name="ios-package" value="QsvfacePlugin" />
+        <param name="onload" value="true" />
+      </feature>
+    </config-file>
+
+    <config-file target="*-Info.plist" parent="NSCameraUsageDescription">
+      <string>This app uses the camera to detect and recognize faces.</string>
+    </config-file>
+
+    <source-file src="src/ios/QsvfacePlugin.swift" />
+    <framework src="src/ios/Frameworks/QSVFace.xcframework" custom="true" embed="true" />
+  </platform>
+</plugin>
