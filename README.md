@@ -173,9 +173,39 @@ TypeScript definitions ship with each plugin (`types/index.d.ts`).
 ## Licenses
 
 Each app includes a **development license** for its application id, valid through
-**December 31, 2027** (see `src/app/sdk/licenses.ts`). A license covers one SDK edition and one
-application id (Android) or bundle identifier (iOS). To ship your own app, replace the license and
-use your own application id. Contact QazSmartVision.ai for a license.
+**December 31, 2027** (see `src/app/sdk/licenses.ts`). The development license doesn't unlock your
+own app. A license covers one SDK edition, one platform, and one or more application ids (Android)
+or bundle identifiers (iOS).
+
+### Get a license
+
+Licenses are per platform. If you ship on both Android and iOS, get one license for each.
+
+**Free 30-day trial (self-service).** Sign up at [lic.qazsmartvision.com](https://lic.qazsmartvision.com/)
+with your company name and work email. The sign-in code arrives by email. Then:
+
+1. Choose **Face SDK** or **Face SDK Pro**, and **Android** or **iOS**.
+2. Enter your application id or bundle identifier, for example `com.yourcompany.yourapp`. You can
+   enter several, one per line or separated by commas, or a prefix ending in `.*` to cover every
+   id under it.
+3. Click **Generate trial license**. The key appears in a dialog. Copy it, and it stays under
+   **License history**. Download the `.txt` file if you prefer.
+
+Android application ids use only letters, digits and underscores, and each part starts with a
+letter, so a hyphen is rejected. iOS bundle identifiers use letters, digits, hyphens and dots, and
+must not contain underscores. Use the ids from your project's Android `applicationId` and iOS
+bundle identifier.
+
+**Perpetual license (paid).** For a license with no expiry date, or for longer terms, email
+[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms and
+edition you need, and your application ids or bundle identifiers. Our team issues the license after
+payment, and it appears in your License history.
+
+### Use your license
+
+Replace the entry for your app in `src/app/sdk/licenses.ts`, under the platform and id of your app,
+then rebuild. Your license keys are private to your company, so keep your copy of that file out of
+public source control.
 
 The bundled SDK binaries (`*.aar`, `*.xcframework`) are proprietary; their on-device models are
 encrypted. See each plugin's license terms.
