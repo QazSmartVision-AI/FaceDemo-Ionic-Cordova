@@ -88,6 +88,29 @@ export class QsvService {
     }
   }
 
+  /** Analyzes every face in a photo: the crop, liveness and template of each one, in detection order. */
+  async analyzeEachFace(base64: string, mirror = false): Promise<{ crop: string; liveness: number; template: FaceTemplate }[]> {
+    const q = qsvface();
+    const engine = this.engineHandle();
+    const image = await q.FaceImage.fromBase64(base64);
+    try {
+      const faces = await engine.detect(image);
+      const out: { crop: string; liveness: number; template: FaceTemplate }[] = [];
+      for (const face of faces) {
+        const liveness = await engine.checkLiveness(image, face);
+        const template = await engine.extractTemplate(image, face);
+        const crop = await image.cropUri(
+          { left: face.left, top: face.top, right: face.right, bottom: face.bottom },
+          { size: 320, mirror }
+        );
+        out.push({ crop, liveness: liveness.score, template });
+      }
+      return out;
+    } finally {
+      await image.dispose();
+    }
+  }
+
   /** The best verify score of a probe against all of a person's templates. */
   private scorePerson(probe: FaceTemplate, person: Person): number {
     const q = qsvface();

@@ -185,11 +185,7 @@ and your application IDs. Our team issues the license after payment.
 ### Use your license
 
 Replace the entry for your app in `src/app/sdk/licenses.ts`, under the platform and id of your app,
-then rebuild. Your license keys are private to your company, so keep your copy of that file out of
-public source control.
-
-The bundled SDK binaries (`*.aar`, `*.xcframework`) are proprietary; their on-device models are
-encrypted. See each plugin's license terms.
+then rebuild.
 
 ## Support
 

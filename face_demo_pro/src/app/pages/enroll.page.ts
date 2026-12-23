@@ -7,6 +7,7 @@ import { QsvService, PhotoResult, LIVENESS_THRESHOLD, MATCH_THRESHOLD } from '..
 import { FaceStore } from '../sdk/face-store.service';
 import { pickPhoto, PhotoSource } from '../sdk/pick';
 import { randomName } from '../sdk/names';
+import { batchEnroll, EnrollOutcome } from '../sdk/batch';
 import { AttributesCardComponent } from '../ui/attributes-card.component';
 import { ScorePillsComponent } from '../ui/score-pills.component';
 import { IONIC } from '../ui/ionic';
@@ -24,6 +25,19 @@ import { IONIC } from '../ui/ionic';
     </ion-header>
 
     <ion-content [fullscreen]="true" class="ion-padding">
+      <div class="batch" *ngIf="batch">
+        <strong class="batch-title">{{ batch.length }} faces found and enrolled</strong>
+        <div class="batch-row" *ngFor="let o of batch">
+          <img [src]="o.crop" alt="face" />
+          <div>
+            <strong>{{ o.name }}</strong>
+            <span *ngIf="o.added">Added to this person · score {{ o.score?.toFixed(2) }} · {{ o.photoCount }} photos</span>
+            <span *ngIf="!o.added">New person enrolled</span>
+          </div>
+        </div>
+        <ion-button expand="block" (click)="back()">Done</ion-button>
+      </div>
+
       <div class="center" *ngIf="busy"><ion-spinner></ion-spinner><span>Analyzing face…</span></div>
       <div class="error" *ngIf="error">
         <p>{{ error }}</p>
@@ -58,6 +72,11 @@ import { IONIC } from '../ui/ionic';
     .warn { display:flex; align-items:center; gap:6px; color: var(--ion-color-danger); justify-content:center; margin: 8px 0; }
     .hint { background: #E7EEFB; color: #191C20; border-radius: 12px; padding: 12px 14px; margin: 14px 0 4px; }
     .name { margin: 10px 0 8px; }
+    .batch-title { display:block; font-size: 1.1rem; margin-bottom: 12px; }
+    .batch-row { display:flex; align-items:center; gap: 12px; background:#fff; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .batch-row img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex: none; }
+    .batch-row div { display:flex; flex-direction:column; }
+    .batch-row span { color: var(--ion-color-medium); font-size: .9rem; }
   `],
 })
 export class EnrollPage implements OnInit {
@@ -67,6 +86,7 @@ export class EnrollPage implements OnInit {
   name = '';
   hint = '';
   result: PhotoResult | null = null;
+  batch: EnrollOutcome[] | null = null;
   livenessThreshold = LIVENESS_THRESHOLD;
 
   constructor(
@@ -86,7 +106,7 @@ export class EnrollPage implements OnInit {
       if (!base64) return this.back();
       const r = await this.qsv.analyzePhoto(base64, false);
       if (!r) { this.error = 'No face was found in this photo.'; }
-      else if (r.faceCount > 1) { this.error = `${r.faceCount} faces were found. Use a photo with exactly one face.`; }
+      else if (r.faceCount > 1) { this.batch = await batchEnroll(this.qsv, this.store, base64, false); }
       else {
         this.result = r;
         const best = this.qsv.search(r.template);
