@@ -7,4 +7,5 @@ export const routes: Routes = [
   { path: 'identify', loadComponent: () => import('./pages/identify.page').then((m) => m.IdentifyPage) },
   { path: 'live', loadComponent: () => import('./pages/live.page').then((m) => m.LivePage) },
   { path: 'enrolled', loadComponent: () => import('./pages/enrolled.page').then((m) => m.EnrolledPage) },
+  { path: 'quickstart', loadComponent: () => import('./pages/quickstart.page').then((m) => m.QuickstartPage) },
 ];

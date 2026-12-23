@@ -17,7 +17,7 @@
     "face detection",
     "liveness"
   ],
-  "author": "QazSmartVision.ai",
+  "author": "QazSmartVision.AI",
   "license": "SEE LICENSE IN LICENSE",
   "types": "./types/index.d.ts"
 }

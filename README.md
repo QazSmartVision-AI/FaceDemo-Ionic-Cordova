@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.ai" width="480">
+<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.AI" width="480">
 
 # Face SDK — Ionic / Cordova samples
 
@@ -14,49 +14,30 @@
 ![iOS 16+](https://img.shields.io/badge/iOS-16%2B-000000?logo=apple&logoColor=white)
 ![On-device](https://img.shields.io/badge/runs-100%25%20on--device-success)
 
-[SDK highlights](#sdk-highlights) · [Sample apps](#sample-apps) · [SDK editions](#sdk-editions) · [Build and run](#build-and-run) · [Using the SDK](#using-the-sdk-in-your-app) · [Licenses](#licenses)
+[Sample apps](#sample-apps) · [SDK editions](#sdk-editions) · [Build and run](#build-and-run) · [Using the SDK](#using-the-sdk-in-your-app) · [Licenses](#licenses)
 
 </div>
-
-## SDK highlights
-
-- 🎯 **High accuracy.** Dedicated models for detection, landmarks, liveness and recognition.
-  Passive liveness works from a single image, so users don't have to blink or turn their head,
-  and it catches screen attacks, such as a face shown on a phone screen.
-- ⚡ **Fast.** Models load once, in a few hundred milliseconds. After that, each call runs in
-  real time on the phone — including the live camera, which analyses every preview frame natively.
-- 📦 **Small footprint.** All of Face SDK's models together are less than **30 MB**. Face SDK Pro
-  adds the face attribute models.
-- 🔒 **Private and offline.** Images and face templates never leave the device. There's no
-  server to run and no network connection to depend on.
-- 🧩 **One TypeScript API for both platforms.** The `cordova-plugin-qsvface` and
-  `cordova-plugin-qsvface-pro` plugins wrap the native SDK (AAR on Android, XCFramework on iOS).
-  Templates made on one platform match templates made on the other.
 
 ## Sample apps
 
 This repository contains two Cordova plugins, one per SDK edition, each with the prebuilt SDK
-inside it, and four Ionic (Angular, standalone) sample apps: Quickstart and Face Demo, each in a
-**Basic** and a **Pro** version.
+inside it, and the Face Demo sample app (Ionic, Angular, standalone), in a **Basic** and a **Pro**
+version.
 
 ```text
 FaceDemo-Ionic-Cordova/
 ├── cordova-plugin-qsvface/       Face SDK plugin: the JS/TS API, Android AAR, iOS XCFramework
 ├── cordova-plugin-qsvface-pro/   Face SDK Pro plugin: the same API, plus face attributes
-├── quickstart/                   Quickstart (uses cordova-plugin-qsvface)
-├── quickstart_pro/               Quickstart Pro (uses cordova-plugin-qsvface-pro)
 ├── face_demo/                    Face Demo (uses cordova-plugin-qsvface)
 └── face_demo_pro/                Face Demo Pro (uses cordova-plugin-qsvface-pro)
 ```
 
 Both plugins expose the same `window.qsvface` API, so a Basic app and its Pro version share the
-same code. Only the plugin each app depends on, its application id, and its license differ.
+same code. Only the plugin each app depends on, its application id, its license, and the
+Quickstart's attribute step differ.
 
-- **Quickstart:** walks through the SDK calls for 1:1 verification and 1:N identification. Every
-  screen lists each call and its result. **Start here to learn the API.**
-- **Face Demo:** a product-style app. Enroll faces from the camera or the gallery, identify from
-  a photo or the **live camera**, and browse or delete enrolled faces.
-  **Use it to try the SDK the way an end user would.**
+**Face Demo:** enroll faces from the camera or the gallery, identify from a photo or the **live
+camera**, and browse or delete enrolled faces.
 
 The Face Demo live camera renders a native CameraX / AVFoundation preview behind the (transparent)
 WebView and draws the face boxes in the web layer. **Stop on match** stops as soon as a live,
@@ -84,13 +65,14 @@ An app links exactly one plugin. `QsvFace.linkedEdition()` reports which (`'basi
   the first time (Cordova uses it to generate the Gradle wrapper)
 - **iOS:** Xcode 15+, CocoaPods, a Mac
 
-The Face SDK is built for **ARM devices only** (`arm64-v8a`, `armeabi-v7a`); use a real device or
-an ARM emulator, not an x86 emulator.
+The Face SDK includes **arm64-v8a**, **armeabi-v7a**, **x86** and **x86_64** Android libraries, so it
+runs on ARM devices and on x86 and x86_64 emulators. The iOS SDK includes device and Simulator
+builds, so the iOS apps run on a device or in the iOS Simulator on an Apple silicon Mac.
 
 ### Run an app (Android)
 
 ```bash
-cd face_demo            # or face_demo_pro, quickstart, quickstart_pro
+cd face_demo            # or face_demo_pro
 npm install             # also links the sibling plugin via its file: dependency
 ionic cordova platform add android
 ionic build             # builds the Angular web app into www/
@@ -197,9 +179,8 @@ must not contain underscores. Use the ids from your project's Android `applicati
 bundle identifier.
 
 **Perpetual license (paid).** For a license with no expiry date, or for longer terms, email
-[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms and
-edition you need, and your application ids or bundle identifiers. Our team issues the license after
-payment, and it appears in your License history.
+[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms you need,
+and your application IDs. Our team issues the license after payment.
 
 ### Use your license
 
@@ -209,3 +190,7 @@ public source control.
 
 The bundled SDK binaries (`*.aar`, `*.xcframework`) are proprietary; their on-device models are
 encrypted. See each plugin's license terms.
+
+## Support
+
+Questions about the SDK, licenses or the samples: [info@qazsmartvision.com](mailto:info@qazsmartvision.com).

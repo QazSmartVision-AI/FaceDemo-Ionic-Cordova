@@ -10,7 +10,7 @@ import {
   alertCircleOutline, personAddOutline, searchOutline, videocamOutline, peopleOutline,
   cameraOutline, imagesOutline, checkmarkOutline, warningOutline, arrowForwardOutline,
   helpOutline, trashOutline, cameraReverseOutline, chevronForwardOutline,
-  checkmarkCircleOutline, closeOutline,
+  checkmarkCircleOutline, closeOutline, bookOutline,
 } from 'ionicons/icons';
 
 export const IONIC = [
@@ -25,6 +25,6 @@ export function registerAppIcons(): void {
     alertCircleOutline, personAddOutline, searchOutline, videocamOutline, peopleOutline,
     cameraOutline, imagesOutline, checkmarkOutline, warningOutline, arrowForwardOutline,
     helpOutline, trashOutline, cameraReverseOutline, chevronForwardOutline,
-    checkmarkCircleOutline, closeOutline,
+    checkmarkCircleOutline, closeOutline, bookOutline,
   });
 }

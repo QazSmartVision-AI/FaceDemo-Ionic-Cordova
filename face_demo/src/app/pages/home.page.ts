@@ -15,7 +15,7 @@ import { IONIC } from '../ui/ionic';
       <div class="brand">
         <div class="brand-row">
           <img src="assets/logo.png" class="logo" alt="QazSmartVision" />
-          <span class="brand-name">QazSmartVision.ai</span>
+          <span class="brand-name">QazSmartVision.AI</span>
         </div>
         <h1 class="title">{{ qsv.isPro ? 'Face Demo Pro' : 'Face Demo' }}</h1>
         <p class="tagline">
@@ -44,6 +44,12 @@ import { IONIC } from '../ui/ionic';
           <ion-icon class="chev" name="chevron-forward-outline"></ion-icon>
         </button>
 
+        <button class="card" (click)="go('quickstart')">
+          <span class="ic"><ion-icon name="book-outline"></ion-icon></span>
+          <span class="meta"><span class="t">Quickstart</span><span class="s">Add the SDK, read a first result</span></span>
+          <ion-icon class="chev" name="chevron-forward-outline"></ion-icon>
+        </button>
+
         <div class="card static">
           <span class="ic" [class.ok]="qsv.licenseActivated" [class.bad]="ready && !qsv.licenseActivated">
             <ion-icon [name]="qsv.licenseActivated ? 'checkmark-circle-outline' : 'alert-circle-outline'"></ion-icon>
@@ -62,18 +68,18 @@ import { IONIC } from '../ui/ionic';
     :host { --navy: #0A2A5C; --accent: #A9D0F5; --live: #1B7F3B; --spoof: #BA1A1A;
       --ink: #191C20; --mute: #44474E; }
     ion-content { --background: #F6F8FE; }
-    .brand { background: var(--navy); padding: 28px 24px 24px; }
+    .brand { background: var(--navy); padding: 12px 24px 16px; }
     .brand-row { display: flex; align-items: center; gap: 10px; }
     .logo { width: 32px; height: 32px; border-radius: 7px; }
     .brand-name { color: #fff; font-size: 18px; font-weight: 700; }
-    .title { color: #fff; font-size: 34px; font-weight: 700; margin: 22px 0 0; }
-    .tagline { color: var(--accent); font-size: 15px; margin: 6px 0 0; }
+    .title { color: #fff; font-size: 28px; font-weight: 700; margin: 12px 0 0; }
+    .tagline { color: var(--accent); font-size: 14px; line-height: 20px; margin: 6px 0 0; }
     .cards { padding: 16px; }
     .card { width: 100%; text-align: left; background: #fff; border: none; border-radius: 14px;
-      padding: 16px; margin-bottom: 12px; display: flex; align-items: center;
+      padding: 14px; margin-bottom: 8px; display: flex; align-items: center;
       box-shadow: 0 1px 3px rgba(0,0,0,.08); }
     .card.static { box-shadow: 0 1px 3px rgba(0,0,0,.05); }
-    .ic { width: 48px; height: 48px; border-radius: 14px; background: #E7EEFB; margin-right: 16px;
+    .ic { width: 48px; height: 48px; border-radius: 14px; background: #E7EEFB; margin-right: 14px;
       display: flex; align-items: center; justify-content: center; flex: none; }
     .ic ion-icon { font-size: 22px; color: #1F5FC9; }
     .ic.ok { background: #D3F5DC; } .ic.ok ion-icon { color: var(--live); }
@@ -83,6 +89,13 @@ import { IONIC } from '../ui/ionic';
     .meta .s { color: var(--mute); margin-top: 2px; font-size: 14px; }
     .meta .s.live { color: var(--live); } .meta .s.spoof { color: var(--spoof); }
     .chev { color: var(--mute); font-size: 20px; flex: none; }
+    @media (min-height: 720px) {
+      .brand { padding: 14px 24px 18px; }
+      .title { font-size: 36px; }
+      .tagline { font-size: 16px; line-height: 22px; }
+      .card { padding: 16px; margin-bottom: 10px; }
+      .ic { width: 52px; height: 52px; margin-right: 16px; }
+    }
   `],
 })
 export class HomePage implements OnInit {
